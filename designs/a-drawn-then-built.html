@@ -20,7 +20,7 @@ img{display:block;max-width:100%}
 h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.05}
 
 /* header */
-.top{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:32px;height:64px}
 .mark{font-weight:400;font-size:22px;letter-spacing:-.01em;text-decoration:none}
 .mark i{font-style:normal;color:var(--red)}
@@ -30,7 +30,7 @@ h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.05}
 .top .tel{font-size:15px;font-weight:400;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
 
 /* opening */
-.open{padding:calc(64px + clamp(56px,12vh,140px)) 0 clamp(48px,9vh,110px)}
+.open{padding:clamp(56px,12vh,140px) 0 clamp(48px,9vh,110px)}
 .open .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
 .open h1{font-size:clamp(44px,7.4vw,118px)}
 .open h1 em{font-style:normal;color:var(--soft)}
