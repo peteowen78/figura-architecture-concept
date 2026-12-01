@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Figura Architecture: Drawn, then built (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--soft:#6c6c68;--line:#dcdcd8;--paper:#fff;--tint:#f6f5f2;--red:#d0392b;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:300 17px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);letter-spacing:.005em}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+.mono{font:400 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.05}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.mark{font-weight:400;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.mark i{font-style:normal;color:var(--red)}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:400}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top .tel{font-size:15px;font-weight:400;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+
+/* opening */
+.open{padding:calc(64px + clamp(56px,12vh,140px)) 0 clamp(48px,9vh,110px)}
+.open .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+.open h1{font-size:clamp(44px,7.4vw,118px)}
+.open h1 em{font-style:normal;color:var(--soft)}
+.open .def{font-size:19px;max-width:34ch}
+.open .def b{font-weight:400}
+.cue{margin-top:28px;display:flex;align-items:center;gap:12px}
+.cue:before{content:"";width:44px;height:1px;background:var(--red)}
+
+/* the scenes: a drawing that becomes the building as you scroll */
+.scene{height:190vh;position:relative}
+.stage{position:sticky;top:64px;height:calc(100vh - 64px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1320px;margin:0 auto;padding:24px var(--pad)}
+.scene:nth-of-type(even) .stage{grid-template-columns:minmax(0,.75fr) minmax(0,1.55fr)}
+.scene:nth-of-type(even) .frame{order:2}
+.frame{position:relative;aspect-ratio:3/2;max-height:calc(100vh - 150px);width:100%;justify-self:center;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .draw{opacity:var(--ink-in,1)}
+.frame .photo{clip-path:inset(0 calc(100% - var(--wipe,100%)) 0 0);-webkit-clip-path:inset(0 calc(100% - var(--wipe,100%)) 0 0)}
+.frame .edge{position:absolute;top:0;bottom:0;left:var(--wipe,100%);width:1px;background:var(--red);opacity:var(--edge,0)}
+.frame .tick{position:absolute;left:14px;bottom:12px;background:#fff;padding:4px 8px}
+.frame .tick b{font-weight:400;color:var(--ink)}
+.info{max-width:34ch}
+.info .mono{margin-bottom:18px;display:flex;gap:14px}
+.info .mono span:last-child{color:var(--red)}
+.info h2{font-size:clamp(30px,3.6vw,52px);margin-bottom:10px}
+.info .kind{font-weight:400;margin-bottom:18px}
+.info p{color:var(--soft)}
+.info a.more{display:inline-block;margin-top:22px;font-weight:400;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.prog{margin-top:28px;height:1px;background:var(--line);position:relative}
+.prog i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:var(--bar,0%)}
+
+section.plain{padding:clamp(72px,12vh,150px) 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:.75fr 1.25fr;gap:48px;margin-bottom:56px;align-items:end}
+.head h2{font-size:clamp(34px,4.6vw,64px)}
+.head p{max-width:52ch;color:var(--soft);font-size:19px}
+
+/* her own sketches */
+.sketches{background:var(--tint)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.strip figure{margin:0}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.strip figcaption{margin-top:10px}
+
+/* services and process */
+.cols{display:grid;grid-template-columns:.75fr 1.25fr;gap:48px}
+.list{columns:2;column-gap:48px;list-style:none;padding:0;border-top:1px solid var(--ink)}
+.list li{padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-weight:400}
+.steps{list-style:none;padding:0;counter-reset:s;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li:before{content:"0" counter(s);font:400 12px/1.9 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--red)}
+.steps b{font-weight:400;display:block;margin-bottom:2px}
+.steps span{color:var(--soft)}
+
+/* practice */
+.about .cols p{max-width:56ch;margin-bottom:16px}
+.creds{list-style:none;padding:0;margin-top:26px;border-top:1px solid var(--ink)}
+.creds li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.creds span{color:var(--soft)}
+
+/* contact */
+.contact h2{font-size:clamp(40px,6.4vw,96px);max-width:14ch}
+.contact .row{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;border-top:1px solid var(--ink);padding-top:24px}
+.contact .row a,.contact .row address{font-style:normal;font-size:22px;font-weight:400;text-decoration:none;line-height:1.35}
+.contact .row a:hover{color:var(--red)}
+.contact .row .mono{margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);font-size:14px}
+footer p{max-width:86ch}
+
+@media (max-width:980px){
+  .top nav{display:none}.top .tel{margin-left:auto}
+  .open .wrap,.head,.cols{grid-template-columns:1fr;gap:28px}
+  .stage,.scene:nth-of-type(even) .stage{grid-template-columns:1fr;align-content:center;gap:22px}
+  .scene:nth-of-type(even) .frame{order:0}
+  .frame{max-height:46vh}
+  .info{max-width:none}
+  .info p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .strip{grid-template-columns:1fr 1fr}
+  .contact .row{grid-template-columns:1fr;gap:26px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .scene{height:200vh}
+  .list{columns:1}
+  .info h2{font-size:30px}
+  .info .mono{margin-bottom:10px}
+  .info a.more{margin-top:14px}
+  .prog{margin-top:18px}
+  .contact .row a,.contact .row address{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene{height:auto;padding:48px 0}
+  .stage{position:static;height:auto}
+  .frame .draw{display:none}
+  .frame .photo{clip-path:none;-webkit-clip-path:none}
+  .frame .edge,.prog{display:none}
+}
+</style>
+</head>
+<body>
+<div style="background:#17201B;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:9px 20px;position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:2147483000"><span style="display:inline-flex;align-items:center;gap:8px"><svg style="height:12px;width:auto;color:#fff" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg> Design idea by Pete Owen Design. Not the live Figura Architecture website.</span><a href="../index.html" style="color:#fff;font-weight:700">Back to the start</a></div>
+
+<div class="top"><div class="wrap">
+  <a class="mark" href="#top">figura<i>.</i></a>
+  <nav><a href="#projects">houses</a><a href="#sketches">scrapbook</a><a href="#services">services</a><a href="#practice">practice</a><a href="#contact">contact</a></nav>
+  <a class="tel" href="tel:07723917405">07723 917 405</a>
+</div></div>
+
+<header class="open" id="top"><div class="wrap">
+  <h1>Every house starts <em>as a line.</em></h1>
+  <div>
+    <p class="def"><b>figura:</b> the physical representation of the ideal. From the Latin "to form, to shape". A contemporary architecture practice in Hartford, in the heart of Cheshire.</p>
+    <p class="mono cue">Scroll, and the drawings become buildings</p>
+  </div>
+</div></header>
+
+<main id="projects">
+  <section class="scene" data-scene>
+    <div class="stage">
+      <div class="frame">
+        <img class="draw" src="files/d1.jpg" alt="Line drawing of a rendered house extension with a wide glazed opening, seen from the slope below">
+        <img class="photo" src="files/p1.jpg" alt="The finished extension: cream render and a wide glazed opening on a hillside home">
+        <i class="edge"></i>
+        <span class="mono tick"><b data-state>drawn</b></span>
+      </div>
+      <div class="info">
+        <p class="mono"><span>01 / 05</span><span>Tees Valley</span></p>
+        <h2>rural home remodel</h2>
+        <p class="kind">Four bed, rural family home</p>
+        <p>A traditional family home set high on a steep hillside, with majestic views over the Tees Valley to the south. The brief was to replace an outdated timber sun room at the front of the house.</p>
+        <a class="more" href="#" data-nb>See the project</a>
+        <div class="prog"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene>
+    <div class="stage">
+      <div class="frame">
+        <img class="draw" src="files/d2.jpg" alt="Line drawing of a single storey rear extension with sliding glass doors and a dining table inside">
+        <img class="photo" src="files/p2.jpg" alt="The finished rear extension, open to the garden through sliding glass doors">
+        <i class="edge"></i>
+        <span class="mono tick"><b data-state>drawn</b></span>
+      </div>
+      <div class="info">
+        <p class="mono"><span>02 / 05</span><span>Cheshire</span></p>
+        <h2>rear extension</h2>
+        <p class="kind">Five bed family home, 1960</p>
+        <p>A tired conservatory and a small potting shed were replaced with a large sun room: an open plan family room and kitchen that became the heart of the home, facing the south garden.</p>
+        <a class="more" href="#" data-nb>See the project</a>
+        <div class="prog"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene>
+    <div class="stage">
+      <div class="frame">
+        <img class="draw" src="files/d3.jpg" alt="Line drawing of a low rendered side extension with two large windows">
+        <img class="photo" src="files/p3.jpg" alt="The finished side extension in pale render with two large dark framed windows">
+        <i class="edge"></i>
+        <span class="mono tick"><b data-state>drawn</b></span>
+      </div>
+      <div class="info">
+        <p class="mono"><span>03 / 05</span><span>Side extension</span></p>
+        <h2>1980s side extension</h2>
+        <p class="kind">Kitchen, dining and living space</p>
+        <p>After nearly forty years in the house, the client wanted an open plan kitchen, dining and living room in the south-facing side garden, in a form and material deliberately different from the original.</p>
+        <a class="more" href="#" data-nb>See the project</a>
+        <div class="prog"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene>
+    <div class="stage">
+      <div class="frame">
+        <img class="draw" src="files/d4.jpg" alt="Line drawing of a Victorian brick villa with a single storey glazed extension">
+        <img class="photo" src="files/p4.jpg" alt="The finished extension beside the red brick villa, with dark framed corner glazing">
+        <i class="edge"></i>
+        <span class="mono tick"><b data-state>drawn</b></span>
+      </div>
+      <div class="info">
+        <p class="mono"><span>04 / 05</span><span>Chester</span></p>
+        <h2>conservation area kitchen remodel</h2>
+        <p class="kind">1850s detached villa</p>
+        <p>A brick built villa within a Conservation Area. The existing kitchen, itself a 1920s extension, was replanned and extended into the garden room for an open plan kitchen, dining and living space.</p>
+        <a class="more" href="#" data-nb>See the project</a>
+        <div class="prog"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene>
+    <div class="stage">
+      <div class="frame">
+        <img class="draw" src="files/d5.jpg" alt="Line drawing of a brick orangery with tall timber windows">
+        <img class="photo" src="files/p5.jpg" alt="The finished orangery in red brick with cream painted timber windows">
+        <i class="edge"></i>
+        <span class="mono tick"><b data-state>drawn</b></span>
+      </div>
+      <div class="info">
+        <p class="mono"><span>05 / 05</span><span>Chester</span></p>
+        <h2>Victorian home remodel</h2>
+        <p class="kind">1870s semi-detached villa</p>
+        <p>The kitchen and dining area were replanned for a better connection with the garden. The orangery came first, designed with a traditional feel to reflect the Victorian age of the home.</p>
+        <a class="more" href="#" data-nb>See the project</a>
+        <div class="prog"><i></i></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="plain sketches" id="sketches"><div class="wrap">
+  <div class="head">
+    <div><p class="mono" style="margin-bottom:16px">Scrapbook</p><h2>Drawn by hand, first.</h2></div>
+    <p>Designs are developed through working closely with clients. These are hand sketches from two of the practice's projects.</p>
+  </div>
+  <div class="strip">
+    <figure><img src="files/sk-home-3__0.jpg" alt="Hand sketch of a garden room extension on a holiday house"><figcaption class="mono">Holiday home extension</figcaption></figure>
+    <figure><img src="files/sk-home-3__1.jpg" alt="Hand sketch of the inside of the garden room"><figcaption class="mono">Garden room, inside</figcaption></figure>
+    <figure><img src="files/sk-commercial-1__0.jpg" alt="Coloured hand sketch of a planted town square"><figcaption class="mono">Letterkenny Market Square</figcaption></figure>
+    <figure><img src="files/sk-commercial-1__3.jpg" alt="Coloured hand sketch of a town square with a canopy and coloured gables"><figcaption class="mono">Letterkenny, canopy</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="plain" id="services"><div class="wrap">
+  <div class="head">
+    <div><p class="mono" style="margin-bottom:16px">Services</p><h2>Large or small, traditional or modern.</h2></div>
+    <p>Bespoke architecture and design on a project by project basis, with sustainability at the heart of the design process and Passivhaus principles wherever they can be used.</p>
+  </div>
+  <div class="cols">
+    <ul class="list">
+      <li>Extensions</li><li>New homes</li><li>Conversions</li><li>Heritage</li><li>Commercial</li>
+      <li>Options appraisals</li><li>Feasibility studies</li><li>Planning application submissions</li><li>Building Regulation submissions</li><li>Detailed technical construction packages</li><li>Site supervision</li><li>2D and 3D visualisations</li><li>Handmade 3D models</li>
+    </ul>
+    <ol class="steps">
+      <li><div><b>A free first visit</b><span>A consultation at your property, to review the existing building and listen to what you need and hope for.</span></div></li>
+      <li><div><b>A written brief and fee</b><span>A design brief setting out your requirements, with a fee proposal against the RIBA Work Stages.</span></div></li>
+      <li><div><b>Appointment</b><span>A formal appointment using the RIBA Domestic Professional Services Contract.</span></div></li>
+      <li><div><b>Design, stage by stage</b><span>A personalised service tailored to your project and budget, through to completion on site.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="plain about" id="practice"><div class="wrap">
+  <div class="cols">
+    <div><p class="mono" style="margin-bottom:16px">Practice</p><h2 style="font-size:clamp(34px,4.6vw,64px)">Susan McBain</h2><p class="mono" style="margin-top:14px">Director. MA (Hons) M (Arch) RIBA</p></div>
+    <div>
+      <p>I studied at the University of Edinburgh, graduating in 2002, and spent 18 years in private practice in Cheshire, latterly as an associate director leading an architectural team in Chester.</p>
+      <p>I have a special interest in building conservation and a passion for sustainable design. We listen, interpret, advise and challenge, to deliver the best possible solution in a creative, imaginative and beautiful way.</p>
+      <ul class="creds">
+        <li>RIBA <span>MA (Hons) M (Arch)</span></li>
+        <li>RIBA Conservation Registrant <span>Building conservation</span></li>
+        <li>The Green Register <span>Sustainable building</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="plain contact" id="contact"><div class="wrap">
+  <p class="mono" style="margin-bottom:20px">Contact</p>
+  <h2>If you are looking for an architect, please get in touch.</h2>
+  <div class="row">
+    <div><p class="mono">To talk</p><a href="tel:07723917405">07723 917 405</a></div>
+    <div><p class="mono">By email</p><a href="mailto:info@figura-architecture.co.uk">info@figura-architecture.co.uk</a></div>
+    <div><p class="mono">By letter</p><address>4 Landswood Park<br>Hartford, Cheshire CW8 1NF</address></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><p>Design idea by Pete Owen Design. Not the live Figura Architecture website. All wording, photographs and hand sketches are from the current site. The line drawings were made from the practice's own photographs for this idea; they are not Figura's drawings.</p></div></footer>
+
+<script>
+// Each project is a tall section with the picture held in place. How far you have scrolled through it
+// sets three things: how strongly the drawing is inked, how far the photograph has wiped across,
+// and the progress line. Positions are measured once, not while scrolling, and nothing is resized.
+(function(){
+  var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [].forEach.call(document.querySelectorAll("[data-nb]"),function(a){a.addEventListener("click",function(e){e.preventDefault();alert("This page is not built in the concept. Only the homepage is.")})});
+  if(still)return;
+  var scenes=[].map.call(document.querySelectorAll("[data-scene]"),function(el){return{el:el,frame:el.querySelector(".frame"),bar:el.querySelector(".prog"),state:el.querySelector("[data-state]"),p:-1,cur:0,top:0,h:1,label:""}});
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+  function measure(){var y=window.scrollY;scenes.forEach(function(s){var r=s.el.getBoundingClientRect();s.top=r.top+y;s.h=r.height})}
+  var running=false;
+  function step(){
+    var y=window.scrollY,vh=window.innerHeight,busy=false;
+    scenes.forEach(function(s){
+      var t=clamp((y-s.top)/(s.h-vh),0,1);                 // 0 at the start of the project, 1 at the end
+      s.cur+=(t-s.cur)*.14;if(Math.abs(t-s.cur)>.0008)busy=true;else s.cur=t;
+      var p=Math.round(s.cur*1000)/1000;if(p===s.p)return;s.p=p;
+      var ink=.7+.3*ease(p/.15);                           // the drawing is clear from the start, then firms up
+      var wipe=ease((p-.12)/.62)*100;                      // then the photograph wipes across
+      s.frame.style.setProperty("--ink-in",ink.toFixed(3));
+      s.frame.style.setProperty("--wipe",wipe.toFixed(2)+"%");
+      s.frame.style.setProperty("--edge",(wipe>.5&&wipe<99.5)?"1":"0");
+      s.bar.style.setProperty("--bar",(p*100).toFixed(1)+"%");
+      var label=wipe>=99.5?"built":wipe>.5?"drawn, then built":"drawn";
+      if(label!==s.label){s.label=label;s.state.textContent=label}
+    });
+    return busy;
+  }
+  function loop(){if(step()){requestAnimationFrame(loop)}else{running=false}}
+  function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
+  function re(){measure();step();kick()}
+  window.addEventListener("scroll",kick,{passive:true});
+  window.addEventListener("resize",re);window.addEventListener("load",re);
+  if("ResizeObserver" in window)new ResizeObserver(re).observe(document.body);
+  re();
+  window.__figura={step:step,scenes:scenes};
+})();
+</script>
+</body>
+</html>
