@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Figura Architecture: The long wall (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Colours: the green and warm grey of Figura's logo, on a pale wash sampled from the watercolour drawings.
+   Type: one plain typeface throughout, Figtree, in two weights. */
+:root{--ink:#2f302c;--soft:#66675f;--pale:#828c68;--line:#d9d7c4;--green:#86c92f;--page:#f3f2e7;--pad:10px;--gap:10px;--nav:48px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 15px/1.25 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--page)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+ul,ol{list-style:none;padding:0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--pad)}
+.soft{color:var(--soft)}
+.big{font-weight:600;font-size:clamp(30px,3.7vw,58px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+a.big,.big a{color:var(--pale);transition:color .25s ease}
+a.big:hover,.big a:hover,a.big:focus-visible,.big a:focus-visible{color:var(--ink)}
+.arrow{display:inline-block;transition:transform .25s ease}
+a:hover .arrow{transform:translateX(.18em)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+/* top bar: everything sits on the same twelve columns as the page */
+.top{position:sticky;top:0;z-index:20;height:var(--nav);background:var(--page);align-items:center}
+.top .logo{grid-column:1/5}
+.top .logo img{height:30px;width:auto;mix-blend-mode:multiply} /* the logo file has a white ground; this lets the page tint show through */
+.top nav{grid-column:5/9;display:flex;gap:16px}
+.top nav a:hover,.top .ig:hover{color:var(--soft)}
+.top .tel{grid-column:9/12}
+.top .ig{grid-column:12;justify-self:end;color:var(--soft)}
+
+/* opening statement */
+.open{padding-block:clamp(64px,13vh,150px)}
+.open .big{grid-column:1/11}
+.open h1{font:inherit;letter-spacing:inherit}
+
+/* the long wall. Without scripts it is a row you swipe sideways. With scripts on a wide screen
+   the row is held in place and scrolling down slides it along. */
+.wall{position:relative}
+.rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.row{display:flex;align-items:flex-start;gap:3px;width:max-content;--tall:min(66vh,620px);--short:min(44vh,410px);will-change:transform}
+.row figure{flex:none}
+.row img{height:var(--short);width:auto;background:var(--line)}
+.row .tall img{height:var(--tall)}
+.row .sk img{border:1px solid var(--line)}
+.row figcaption{padding:8px 0 0 2px;line-height:1.15}
+.row figcaption span{display:block;color:var(--soft)}
+.under{padding-top:28px;align-items:center}
+.under .all{grid-column:5/9;color:var(--soft)}
+.under .all:hover{color:var(--ink)}
+.under .count{grid-column:1/5;color:var(--soft)}
+.under .bar{grid-column:9/13;height:1px;background:var(--line);position:relative}
+.under .bar i{position:absolute;inset:0 auto 0 0;width:var(--bar,0%);background:var(--green);height:2px;top:-.5px}
+.pin .wall{height:var(--wall-h,300vh)}
+.pin .stage{position:sticky;top:0;height:100vh;padding-top:calc(var(--nav) + 4vh);overflow:hidden}
+.pin .rail{overflow:visible}
+
+/* sections */
+section.s{padding:clamp(80px,15vh,170px) 0 0}
+.s .big{grid-column:1/11;margin-bottom:clamp(40px,7vh,80px)}
+.who .face{grid-column:1/4}
+.who .face img{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover}
+.who .face p{margin-top:8px}
+.who .bio{grid-column:5/9;max-width:44ch;font-size:17px;line-height:1.35}
+.who .bio p+p{margin-top:14px}
+.who .creds{grid-column:9/13}
+.rows li{padding:9px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows span{color:var(--soft);display:block}
+.what .l1{grid-column:1/5}.what .l2{grid-column:5/9}.what .l3{grid-column:9/13}
+.what h3{font:inherit;color:var(--soft);margin-bottom:10px}
+.steps li{display:grid;grid-template-columns:28px 1fr}
+.steps li>i{font-style:normal;color:var(--soft)}
+
+.cta{padding-block:clamp(100px,18vh,200px) clamp(64px,10vh,110px)}
+.cta .big{grid-column:1/11}
+.foot{padding-bottom:22px;row-gap:40px}
+.foot .c1{grid-column:5/9}.foot .c2{grid-column:9/13}
+.foot h3{font:inherit;color:var(--soft)}
+.foot .note{grid-column:1/13;color:var(--soft);font-size:13px;max-width:110ch}
+
+@media (max-width:860px){
+  .top nav,.top .ig{display:none}
+  .top .logo{grid-column:1/7}.top .tel{grid-column:7/13;justify-self:end}
+  .open .big,.s .big,.cta .big{grid-column:1/13}
+  .row{--tall:46vh;--short:31vh;padding-inline:var(--pad)}
+  .under .count{grid-column:1/7}.under .all{grid-column:7/13;justify-self:end}.under .bar{display:none}
+  .who .face,.who .bio,.who .creds,.what .l1,.what .l2,.what .l3,.foot .c1,.foot .c2{grid-column:1/13}
+  .who .face img{max-width:200px}
+  .who .bio,.who .creds,.what .l2,.what .l3{margin-top:32px}
+}
+</style>
+</head>
+<body>
+<div style="background:#17201B;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:9px 20px;position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:2147483000"><span style="display:inline-flex;align-items:center;gap:8px"><svg style="height:12px;width:auto;color:#fff" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg> Design idea by Pete Owen Design. Not the live Figura Architecture website.</span><a href="../index.html" style="color:#fff;font-weight:700">Back to the start</a></div>
+
+<div class="top grid">
+  <a class="logo" href="#top"><img src="files/logo.png" alt="Figura Architecture"></a>
+  <nav><a href="#projects">projects</a><a href="#practice">practice</a><a href="#services">services</a><a href="#contact">contact</a></nav>
+  <a class="tel" href="tel:07723917405">07723 917 405</a>
+  <a class="ig" href="#" data-nb>scrapbook</a>
+</div>
+
+<header class="open grid" id="top">
+  <div class="big">
+    <h1>Figura Architecture is a new contemporary practice based in the heart of Cheshire, offering bespoke architecture and design.</h1>
+    <a href="#practice">about the practice <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<main class="wall" id="projects" data-wall>
+  <div class="stage">
+    <div class="rail" data-rail>
+      <div class="row" data-row>
+        <figure class="tall"><img src="files/p1.jpg" width="1600" height="1067" alt="Cream rendered extension with a wide glazed opening on a hillside home"><figcaption>rural home remodel<span>Tees Valley</span></figcaption></figure>
+        <figure class="sk"><img src="files/sk-home-3__0.jpg" width="1200" height="846" alt="Hand sketch of a garden room extension on a holiday house"><figcaption>holiday home extension<span>Hand sketch</span></figcaption></figure>
+        <figure class="tall"><img src="files/p2.jpg" width="1600" height="1067" alt="Rear extension open to the garden through sliding glass doors"><figcaption>rear extension<span>Cheshire</span></figcaption></figure>
+        <figure><img src="files/p3.jpg" width="1600" height="1066" alt="Side extension in pale render with two large dark framed windows"><figcaption>1980s side extension<span>Kitchen, dining and living space</span></figcaption></figure>
+        <figure class="tall"><img src="files/p4.jpg" width="1600" height="1067" alt="Glazed extension beside a red brick Victorian villa"><figcaption>conservation area kitchen remodel<span>Chester</span></figcaption></figure>
+        <figure class="sk"><img src="files/sk-commercial-1__0.jpg" width="1200" height="848" alt="Coloured hand sketch of a planted town square"><figcaption>Letterkenny Market Square<span>Hand sketch</span></figcaption></figure>
+        <figure class="tall"><img src="files/p5.jpg" width="1600" height="1067" alt="Orangery in red brick with cream painted timber windows"><figcaption>Victorian home remodel<span>Chester</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="under grid">
+      <p class="count"><span data-count>seven of twelve projects</span></p>
+      <a class="all" href="#" data-nb>view all projects <span class="arrow">→</span></a>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+</main>
+
+<section class="s who" id="practice">
+  <div class="grid"><p class="big">We listen, interpret, advise and challenge, to deliver the best possible solution in a creative, imaginative and beautiful way.</p></div>
+  <div class="grid">
+    <div class="face"><img src="files/susan.jpg" width="391" height="391" alt="Susan McBain, director of Figura Architecture"><p>Susan McBain<span class="soft"><br>Director. MA (Hons) M (Arch) RIBA</span></p></div>
+    <div class="bio">
+      <p>I studied at the University of Edinburgh, graduating in 2002, and spent 18 years in private practice in Cheshire, latterly as an associate director leading an architectural team in Chester.</p>
+      <p>I have a special interest in building conservation and a passion for sustainable design, with Passivhaus principles wherever they can be used.</p>
+    </div>
+    <ul class="creds rows">
+      <li>RIBA<span>Chartered architect</span></li>
+      <li>RIBA Conservation Registrant<span>Building conservation</span></li>
+      <li>The Green Register<span>Sustainable building</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s what" id="services">
+  <div class="grid"><p class="big">Large or small, traditional or modern. <a href="#contact">It starts with a free first visit <span class="arrow">→</span></a></p></div>
+  <div class="grid">
+    <div class="l1"><h3>We design</h3><ul class="rows"><li>Extensions</li><li>New homes</li><li>Conversions</li><li>Heritage</li><li>Commercial</li></ul></div>
+    <div class="l2"><h3>Services</h3><ul class="rows"><li>Options appraisals and feasibility studies</li><li>Planning application submissions</li><li>Building Regulation submissions</li><li>Detailed technical construction packages</li><li>Site supervision</li><li>2D and 3D visualisations, handmade 3D models</li></ul></div>
+    <div class="l3"><h3>Working with an architect</h3><ol class="rows steps">
+      <li><i>1</i><div>A free first visit<span>A consultation at your property, to review the building and listen to what you need and hope for.</span></div></li>
+      <li><i>2</i><div>A written brief and fee<span>Your requirements set out, with a fee proposal against the RIBA Work Stages.</span></div></li>
+      <li><i>3</i><div>Appointment<span>Using the RIBA Domestic Professional Services Contract.</span></div></li>
+      <li><i>4</i><div>Design, stage by stage<span>Tailored to your project and budget, through to completion on site.</span></div></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="cta grid" id="contact">
+  <div class="big">
+    <p>If you are looking for an architect, please get in touch.</p>
+    <a href="tel:07723917405">07723 917 405 <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="foot grid">
+  <div class="c1"><h3>Contact</h3><p><a href="mailto:info@figura-architecture.co.uk">info@figura-architecture.co.uk</a><br><a href="tel:07723917405">07723 917 405</a></p></div>
+  <div class="c2"><h3>Office</h3><address style="font-style:normal">4 Landswood Park<br>Hartford, Cheshire CW8 1NF</address></div>
+  <p class="note">Design idea by Pete Owen Design. Not the live Figura Architecture website. The logo, wording, photographs, portrait and hand sketches are all from the current site.</p>
+</footer>
+
+<script>
+// On a wide screen the row of projects is held in place and scrolling down slides it sideways,
+// one pixel across for each pixel down, eased so it glides. On a phone, or with reduced motion
+// set, the row is simply swiped by hand. Sizes are measured once, not while scrolling.
+(function(){
+  [].forEach.call(document.querySelectorAll("[data-nb]"),function(a){a.addEventListener("click",function(e){e.preventDefault();alert("This page is not built in the concept. Only the homepage is.")})});
+  var wall=document.querySelector("[data-wall]"),row=wall.querySelector("[data-row]"),rail=wall.querySelector("[data-rail]"),bar=wall.querySelector(".bar");
+  var wide=window.matchMedia("(min-width: 861px)"),still=window.matchMedia("(prefers-reduced-motion: reduce)");
+  var top=0,travel=0,cur=0,running=false,pinned=false;
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  function measure(){
+    pinned=wide.matches&&!still.matches;
+    document.documentElement.classList.toggle("pin",pinned);
+    if(!pinned){row.style.transform="";wall.style.removeProperty("--wall-h");return}
+    rail.scrollLeft=0;
+    travel=Math.max(0,row.scrollWidth-window.innerWidth);
+    wall.style.setProperty("--wall-h",(window.innerHeight+travel)+"px");
+    top=wall.getBoundingClientRect().top+window.scrollY;
+  }
+  function step(){
+    if(!pinned||!travel)return false;
+    var t=clamp((window.scrollY-top)/travel,0,1);
+    cur+=(t-cur)*.12;
+    var busy=Math.abs(t-cur)>.0005;if(!busy)cur=t;
+    row.style.transform="translate3d("+(-cur*travel).toFixed(1)+"px,0,0)";
+    bar.style.setProperty("--bar",(cur*100).toFixed(1)+"%");
+    return busy;
+  }
+  function loop(){if(step()){requestAnimationFrame(loop)}else{running=false}}
+  function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
+  function re(){measure();kick()}
+  window.addEventListener("scroll",kick,{passive:true});
+  window.addEventListener("resize",re);window.addEventListener("load",re);
+  re();
+  window.__wall={state:function(){return{pinned:pinned,travel:travel,cur:cur}}};
+})();
+</script>
+</body>
+</html>
